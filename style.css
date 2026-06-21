@@ -1,0 +1,1560 @@
+/*
+  ============================================================
+  STYLE.CSS – Cantine Vitevis: Pagina Sostenibilità
+  Progetto di Tesi di Laurea
+  
+  INDICE DEI CONTENUTI:
+  1.  VARIABILI CSS (Custom Properties)
+  2.  RESET E BASE
+  3.  TIPOGRAFIA GLOBALE
+  4.  LAYOUT: Container e Griglie
+  5.  COMPONENTI: Bottoni
+  6.  HEADER E NAVIGAZIONE
+  7.  SEZIONE HERO
+  8.  SEZIONE CHI SIAMO
+  9.  SEZIONE REPORT OVERVIEW
+  10. SEZIONE KPI
+  11. SEZIONE AREE ESG
+  12. SEZIONE OBIETTIVI
+  13. SEZIONE DOWNLOAD
+  14. FOOTER
+  15. MEDIA QUERY (Responsive Design)
+  ============================================================
+*/
+
+
+/* ============================================================
+   1. VARIABILI CSS (Custom Properties)
+   
+   Le variabili CSS (dichiarate con --nome-variabile all'interno
+   di :root) permettono di centralizzare i valori riutilizzabili.
+   
+   VANTAGGI:
+   - Se decidiamo di cambiare il colore principale, modifichiamo
+     solo questa riga invece di cercarlo in tutto il file.
+   - Il codice diventa più leggibile: "var(--color-terracotta)"
+     è più chiaro di "#9B5E3C".
+   - Le variabili sono accessibili a qualsiasi regola CSS nel documento.
+   
+   :root è un selettore che si riferisce all'elemento radice dell'HTML
+   (<html>), quindi le variabili dichiarate qui sono globali.
+   ============================================================ */
+
+:root {
+  /* --- PALETTE COLORI VITEVIS ---
+     Colori estratti dall'identità visiva del brand Vitevis:
+     il Bilancio di Sostenibilità usa terracotta/ruggine come
+     colore primario, oro/ocra come accento, bianco caldo
+     e verde scuro per elementi naturali. */
+
+  --color-terracotta: #9B5E3C;   /* colore primario: ruggine/terracotta */
+  --color-terracotta-dark: #7A4729;  /* versione più scura per hover */
+  --color-terracotta-light: #C4896A; /* versione chiara per sfumature */
+
+  --color-gold: #C9A84C;         /* oro/ocra: accento e decorazioni */
+  --color-gold-light: #E8C97A;   /* oro chiaro per highlights */
+
+  --color-dark: #1A1208;         /* quasi-nero con tonalità calda */
+  --color-dark-secondary: #2D2215; /* colore sezioni scure */
+  --color-brown-mid: #3D2B1A;    /* marrone medio per sfondi */
+
+  --color-cream: #F7F2EC;        /* bianco caldo: sfondo sezioni chiare */
+  --color-white: #FFFFFF;        /* bianco puro */
+
+  --color-text-dark: #2C1A0E;    /* testo su sfondo chiaro */
+  --color-text-light: #F0E8DC;   /* testo su sfondo scuro */
+  --color-text-muted: #7A6A5A;   /* testo secondario, descrizioni */
+
+  /* --- TIPOGRAFIA ---
+     Le variabili dei font permettono di cambiare il font 
+     dell'intera pagina modificando un solo valore. */
+
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  /* Cormorant Garamond: serif elegante per titoli e display text.
+     Georgia è il fallback se Google Fonts non carica. */
+
+  --font-body: 'Jost', 'Segoe UI', sans-serif;
+  /* Jost: sans-serif geometrico moderno per il corpo del testo.
+     Segoe UI è il fallback di sistema per Windows. */
+
+  /* --- SPAZIATURA ---
+     Sistema di spaziatura coerente basato su multipli di 8px.
+     Usare queste variabili invece di valori arbitrari garantisce
+     un ritmo visivo consistente nell'intera pagina. */
+
+  --space-xs: 0.5rem;    /*  8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-2xl: 5rem;     /* 80px */
+  --space-3xl: 8rem;     /* 128px */
+
+  /* --- BORDI E RAGGI ---
+     border-radius: quanto sono arrotondati gli angoli degli elementi. */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 100px; /* crea forme "a pillola" per i badge */
+
+  /* --- OMBRE ---
+     Le ombre aggiungono profondità e gerarchia visiva.
+     I valori sono: offset-x offset-y blur-radius spread-radius colore */
+
+  --shadow-sm: 0 2px 8px rgba(26, 18, 8, 0.08);
+  --shadow-md: 0 4px 20px rgba(26, 18, 8, 0.12);
+  --shadow-lg: 0 8px 40px rgba(26, 18, 8, 0.18);
+
+  /* --- TRANSIZIONI ---
+     Le transizioni CSS animano i cambiamenti di proprietà.
+     Usare una variabile garantisce che tutte le animazioni
+     abbiano lo stesso "feeling" (velocità e curva di accelerazione). */
+
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* --- ALTEZZA HEADER ---
+     Usata per calcolare il padding-top di alcune sezioni,
+     così il contenuto non finisce nascosto sotto l'header fisso. */
+
+  --header-height: 72px;
+}
+
+
+/* ============================================================
+   2. RESET E BASE
+   
+   Un "reset" CSS rimuove gli stili predefiniti del browser
+   che variano tra Chrome, Firefox, Safari ecc., garantendo
+   un punto di partenza coerente.
+   
+   Usiamo un reset moderno e leggero invece del normalize.css
+   completo, per mantenere il codice snello.
+   ============================================================ */
+
+/*
+  box-sizing: border-box
+  Cambia il modello di box del browser: di default (content-box),
+  width e height non includono padding e border, causando calcoli
+  inaspettati. Con border-box, larghezza e altezza includono 
+  tutto, semplificando i layout.
+  
+  Il selettore *, *::before, *::after applica la regola a tutti
+  gli elementi e ai loro pseudo-elementi.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;    /* rimuove margini predefiniti del browser */
+  padding: 0;   /* rimuove padding predefiniti del browser */
+}
+
+/*
+  scroll-behavior: smooth applica lo scorrimento fluido
+  a livello globale. Viene poi gestito anche via JavaScript
+  per garantire compatibilità con browser più datati.
+*/
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* base per i calcoli in rem */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+  background-color: var(--color-cream);
+  line-height: 1.7;
+  /* line-height: spazio tra le righe di testo.
+     1.7 = 170% della dimensione del font corrente.
+     Un valore tra 1.5 e 1.8 è ideale per la leggibilità del corpo. */
+
+  /* Ottimizzazione del rendering dei font */
+  -webkit-font-smoothing: antialiased;
+  /* antialiased: rende il font più sottile e nitido su schermi
+     ad alta risoluzione (MacOS principalmente). */
+  text-rendering: optimizeLegibility;
+  /* optimizeLegibility: attiva la kerning (spaziatura tra lettere)
+     e le legature tipografiche nei browser che le supportano. */
+}
+
+/* Rimuove i bullet point dalle liste figlie degli elementi nav
+   (la navigazione non ha bisogno di punti elenco) */
+nav ul,
+nav ol {
+  list-style: none;
+}
+
+/* 
+  Immagini responsive: non superano mai il loro contenitore.
+  display: block rimuove il piccolo spazio che i browser
+  aggiungono alle immagini inline.
+*/
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Rimuove la sottolineatura di default dai link */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   3. TIPOGRAFIA GLOBALE
+   
+   Definiamo la gerarchia visiva dei testi: ogni livello di
+   titolo (h1→h6) ha dimensione, peso e stile distinti.
+   Questo è fondamentale per la leggibilità e la struttura
+   semantica della pagina.
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;  /* titoli hanno interlinea più stretta del corpo */
+  font-weight: 600;
+  color: inherit;    /* ereditano il colore dal contenitore padre */
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+/* clamp(min, preferito, max): funzione CSS moderna che imposta
+   un valore flessibile entro limiti. Il titolo h1 sarà:
+   - almeno 2.5rem (40px) su schermi piccoli
+   - 6vw (6% della larghezza viewport) su schermi medi
+   - massimo 5rem (80px) su schermi grandi
+   Questo sostituisce le media query per la tipografia responsive. */
+
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+h4 { font-size: 1.1rem; font-weight: 500; }
+
+p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: inherit;
+}
+
+/* Classe utility per il "lead paragraph": testo introduttivo
+   di una sezione, leggermente più grande del testo normale */
+.lead {
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+em {
+  font-style: italic;
+}
+
+/* Stile per il codice inline e nei blocchi */
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875rem;
+  color: var(--color-gold-light);
+}
+
+
+/* ============================================================
+   4. LAYOUT: Container e Griglie
+   
+   Il "container" è il wrapper principale dei contenuti.
+   Limita la larghezza massima e centra orizzontalmente il testo.
+   
+   max-width: 1200px è lo standard per layout da desktop.
+   Le griglie CSS (Grid) gestiscono il layout multi-colonna.
+   ============================================================ */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;     /* centra il container nella pagina */
+  padding: 0 var(--space-lg);
+  /* padding orizzontale garantisce che il contenuto non tocchi
+     i bordi dello schermo su dispositivi piccoli */
+}
+
+/* Variante più stretta per sezioni con testo narrativo lungo,
+   che beneficia di righe più corte per la leggibilità */
+.container-narrow {
+  max-width: 900px;
+}
+
+/* Classe base per tutte le sezioni: imposta il padding verticale */
+.section {
+  padding: var(--space-3xl) 0;
+}
+
+/* Varianti di sfondo per alternare visivamente le sezioni */
+.section-light   { background-color: var(--color-cream); color: var(--color-text-dark); }
+.section-dark    { background-color: var(--color-dark-secondary); color: var(--color-text-light); }
+.section-terracotta { background-color: var(--color-terracotta); color: var(--color-white); }
+.section-cream   { background-color: #EDE5D8; color: var(--color-text-dark); }
+
+/* Intestazione di sezione: il pattern eyebrow + h2 + divider */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.section-header-light .section-eyebrow { color: var(--color-gold-light); }
+.section-header-light h2 { color: var(--color-white); }
+.section-header-light .section-divider { background: var(--color-gold); }
+
+/* Eyebrow: piccola etichetta sopra il titolo principale */
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em; /* spaziatura tra le lettere per stile maiuscolo */
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+}
+
+/* Linea decorativa orizzontale sotto il titolo */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--color-terracotta);
+  margin: var(--space-md) auto 0;
+  /* auto sui margini orizzontali centra l'elemento */
+}
+
+/* Layout a due colonne: usato nella sezione "Chi siamo" */
+.two-col-grid {
+  display: grid;
+  /* grid-template-columns: definisce le colonne.
+     "3fr 2fr" crea due colonne con proporzione 3:2.
+     "fr" = fraction unit, unità frazionaria dello spazio disponibile. */
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  /* align-items: start allinea gli elementi in alto,
+     invece di stretcharli all'altezza della colonna più alta. */
+}
+
+
+/* ============================================================
+   5. COMPONENTI: Bottoni
+   
+   I bottoni sono elementi d'interfaccia fondamentali.
+   Definiamo un sistema di stili coerente con varianti:
+   - .btn-primary  : bottone principale (terracotta)
+   - .btn-secondary: bottone secondario (contorno)
+   - .btn-download : bottone di download (oro)
+   - .btn-repo     : bottone link a GitHub
+   ============================================================ */
+
+.btn {
+  /* display: inline-flex permette di allineare icone e testo
+     all'interno del bottone con flexbox */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  /* transition: all anima tutte le proprietà CSS che cambiano.
+     Preferibilmente usare proprietà specifiche (transform, background)
+     per performance, ma "all" è comodo in fase di sviluppo. */
+  border: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap; /* impedisce al testo del bottone di andare a capo */
+}
+
+.btn-primary {
+  background: var(--color-terracotta);
+  color: var(--color-white);
+  border-color: var(--color-terracotta);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  /* :hover → stato al passaggio del mouse
+     :focus → stato quando l'elemento è selezionato con la tastiera
+     È importante stililzare entrambi per l'accessibilità. */
+  background: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+  transform: translateY(-2px);
+  /* translateY(-2px): sposta l'elemento di 2px verso l'alto,
+     creando l'illusione che il bottone "si sollevi" al hover. */
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-white);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-download {
+  background: var(--color-gold);
+  color: var(--color-dark);
+  border-color: var(--color-gold);
+  font-size: 1rem;
+  padding: 1.125rem 2.5rem;
+}
+
+.btn-download:hover,
+.btn-download:focus {
+  background: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(201, 168, 76, 0.35);
+}
+
+.btn-arrow {
+  font-size: 1.2rem;
+  transition: transform var(--transition-fast);
+}
+
+.btn-download:hover .btn-arrow {
+  transform: translateY(3px);
+  /* anima la freccia verso il basso al hover del bottone */
+}
+
+.btn-repo,
+.btn-repo-secondary {
+  background: rgba(255,255,255,0.1);
+  color: var(--color-text-light);
+  border-color: rgba(255,255,255,0.2);
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-repo:hover,
+.btn-repo-secondary:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+
+/* ============================================================
+   6. HEADER E NAVIGAZIONE
+   ============================================================ */
+
+.site-header {
+  position: fixed;
+  /* fixed: l'header rimane fermo in cima anche durante lo scroll.
+     Questo è il comportamento "sticky header". */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  /* z-index: controlla la sovrapposizione degli elementi.
+     1000 garantisce che l'header stia sopra a tutto il resto. */
+  height: var(--header-height);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+  /* Inizialmente l'header è trasparente (sopra l'hero) */
+  background: transparent;
+}
+
+/* Classe aggiunta via JavaScript quando l'utente scorre */
+.site-header.scrolled {
+  background: rgba(26, 18, 8, 0.95);
+  /* rgba: Red Green Blue Alpha. Alpha=0.95 crea una leggera
+     trasparenza che mostra sfocato il contenuto sotto. */
+  backdrop-filter: blur(10px);
+  /* backdrop-filter: blur applica sfocatura allo sfondo.
+     Crea l'effetto "frosted glass" popolare nel design moderno.
+     Supportato da Chrome, Edge, Safari (non supportato da Firefox ESR). */
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* justify-content: space-between posiziona il logo a sinistra
+     e la navigazione a destra, con tutto lo spazio tra loro. */
+}
+
+/* Logo: combina testo e tipografia */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  /* flex-direction: column impila "VITEVIS" e "CANTINE" in verticale */
+  line-height: 1;
+}
+
+.logo-v {
+  color: var(--color-gold);
+}
+
+.logo-sub {
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+/* Navigazione principale */
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.main-nav a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  transition: color var(--transition-fast);
+  /* Effetto hover: semplice cambio di colore */
+}
+
+.main-nav a:hover {
+  color: var(--color-gold);
+}
+
+/* CTA nell'header: bottone con sfondo */
+.nav-cta {
+  background: var(--color-terracotta) !important;
+  color: var(--color-white) !important;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  /* !important: forza la proprietà, sovrascrivendo quelle
+     meno specifiche. Da usare con parsimonia, ma utile qui
+     perché .main-nav a ha già un colore definito. */
+}
+
+.nav-cta:hover {
+  background: var(--color-terracotta-dark) !important;
+  transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   7. SEZIONE HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  /* 100vh = 100% dell'altezza della finestra del browser (viewport height).
+     La sezione hero occupa tutta la schermata. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* overflow: hidden taglia tutto ciò che fuoriesce dall'elemento */
+
+  /* Sfondo: gradiente che simula un vigneto al tramonto.
+     È un gradiente multi-stop da verde scuro a terracotta. */
+  background: linear-gradient(
+    135deg,
+    #1C2E1A 0%,     /* verde bosco scuro in alto a sinistra */
+    #2D3B1F 25%,    /* verde oliva */
+    #5C3D1E 55%,    /* marrone terra */
+    var(--color-terracotta) 75%,  /* terracotta Vitevis */
+    #7A4729 100%    /* terracotta scuro in basso a destra */
+  );
+}
+
+/* Overlay: strato semitrasparente sopra lo sfondo per
+   migliorare la leggibilità del testo bianco */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* inset: 0 è shorthand per top:0, right:0, bottom:0, left:0 */
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0.2) 0%,
+    rgba(0,0,0,0.5) 100%
+  );
+  /* radial-gradient: gradiente circolare dal centro ai bordi.
+     Questo scurisce i bordi e mantiene il centro più luminoso. */
+}
+
+/* Contenuto hero: sopra l'overlay, centrato */
+.hero-content {
+  position: relative; /* per stare sopra l'overlay (z-index) */
+  z-index: 2;
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-md);
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+}
+
+.hero-content h1 {
+  color: var(--color-white);
+  font-weight: 300;
+  /* Peso leggero per il titolo crea contrasto con il peso bold del logo */
+  margin-bottom: var(--space-lg);
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  /* text-shadow: aggiunge ombra al testo per migliorare la leggibilità
+     su sfondi variegati. Valori: offset-x offset-y blur colore */
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin: 0 auto var(--space-2xl);
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+  /* flex-wrap: wrap permette ai bottoni di andare a capo su
+     schermi stretti invece di uscire dal contenitore */
+}
+
+/* Indicatore di scroll: piccola animazione che invita a scorrere */
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  /* translateX(-50%): sposta l'elemento del 50% della sua larghezza
+     verso sinistra, centrando un elemento posizionato in assoluto */
+  z-index: 2;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-pill);
+  position: relative;
+}
+
+.scroll-indicator span::after {
+  /* ::after: pseudo-elemento che crea un elemento virtuale
+     DOPO il contenuto dell'elemento. Non richiede HTML aggiuntivo. */
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: rgba(255,255,255,0.6);
+  border-radius: var(--radius-pill);
+  animation: scrollBob 1.5s ease-in-out infinite;
+  /* animation: nome durata timing-function iterazioni
+     "infinite" → l'animazione non si ferma mai */
+}
+
+/* Animazione del punto nella freccia di scroll */
+@keyframes scrollBob {
+  0%   { transform: translateX(-50%) translateY(0); opacity: 1; }
+  80%  { transform: translateX(-50%) translateY(16px); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0); opacity: 0; }
+}
+/* @keyframes definisce le fasi dell'animazione.
+   0% = inizio, 100% = fine. I valori intermedi interpolano. */
+
+
+/* ============================================================
+   8. SEZIONE CHI SIAMO
+   ============================================================ */
+
+.text-col p {
+  margin-bottom: var(--space-md);
+}
+
+.text-col p:last-child { margin-bottom: 0; }
+
+/* Lista delle cantine */
+.cantina-list {
+  list-style: none;
+  margin: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.cantina-list li {
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-gold);
+  /* Border-left come decorazione: crea una barra verticale dorata
+     a sinistra di ogni elemento della lista */
+}
+
+.cantina-list li strong {
+  display: block;
+  color: var(--color-terracotta);
+  font-size: 0.95rem;
+}
+
+.cantina-list li span {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Card informativa con i dati aziendali */
+.info-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--color-terracotta);
+  /* border-top colorata: elemento decorativo che identifica la card */
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-md));
+  /* position: sticky + top: rimane visibile mentre si scorre
+     la colonna di testo affiancata, fino ai limiti del genitore.
+     calc() esegue calcoli CSS: header height + un po' di spazio. */
+}
+
+.info-card-title {
+  font-size: 1.2rem;
+  color: var(--color-terracotta);
+  margin-bottom: var(--space-xs);
+}
+
+.info-card-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.05em;
+}
+
+/* Lista definizioni per le statistiche */
+.stats-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  /* auto: la colonna prende la larghezza minima necessaria per il contenuto
+     1fr: la colonna prende tutto lo spazio rimanente */
+  gap: var(--space-xs) var(--space-md);
+  align-items: baseline;
+  /* baseline: allinea gli elementi sulla linea base del testo */
+  margin-bottom: var(--space-lg);
+}
+
+.stats-dl dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.stats-dl dd {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-terracotta);
+  text-align: right;
+}
+
+/* Badge del rating di legalità */
+.legalita-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(135deg, var(--color-cream), #EDE5D8);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gold);
+  margin-top: var(--space-lg);
+}
+
+.badge-icon {
+  font-size: 1.2rem;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.legalita-badge strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-dark);
+  margin-bottom: 2px;
+}
+
+.legalita-badge p {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+
+/* ============================================================
+   9. SEZIONE REPORT OVERVIEW
+   ============================================================ */
+
+/* Griglia a 3 colonne per i blocchi del report */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* repeat(3, 1fr): crea 3 colonne di uguale larghezza.
+     Equivalente a: grid-template-columns: 1fr 1fr 1fr; */
+  gap: var(--space-xl);
+}
+
+.report-block {
+  background: rgba(255, 255, 255, 0.05);
+  /* background semitrasparente su sfondo scuro:
+     rgba con alpha basso crea un leggero contrasto */
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.report-block:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.report-block-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+  /* Le emoji sono usate come icone decorative.
+     Soluzione rapida senza dipendenze esterne (es. Font Awesome). */
+}
+
+.report-block h3 {
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-md);
+  font-size: 1.2rem;
+}
+
+.report-block p {
+  color: rgba(255,255,255,0.75);
+  margin-bottom: var(--space-md);
+  font-size: 0.9rem;
+}
+
+/* Lista temi materiali numerata */
+.material-topics {
+  padding-left: var(--space-md);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.875rem;
+}
+
+.material-topics li {
+  margin-bottom: var(--space-xs);
+  line-height: 1.5;
+}
+
+.material-topics li::marker {
+  /* ::marker: pseudo-elemento del marcatore della lista (numero o bullet)
+     Possiamo stilizzarlo separatamente dal testo della voce. */
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+/* Lista risultati raggiunti */
+.results-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.875rem;
+}
+
+.results-list li::before {
+  /* ::before: pseudo-elemento che aggiunge contenuto PRIMA dell'elemento.
+     Usiamo un carattere "✓" come bullet personalizzato. */
+  content: '✓';
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+
+/* ============================================================
+   10. SEZIONE KPI
+   ============================================================ */
+
+/* Griglia KPI: 4 colonne su desktop */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.kpi-card {
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.22);
+  box-shadow: var(--shadow-lg);
+}
+
+.kpi-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1;
+  margin-bottom: var(--space-sm);
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   11. SEZIONE AREE ESG
+   ============================================================ */
+
+/* Griglia ESG: 3 colonne su desktop */
+.esg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.esg-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  /* Aggiunge un bordo colorato in cima a ogni card ESG */
+  border-top: 5px solid var(--color-terracotta);
+}
+
+.esg-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Varianti di colore per i tre pilastri */
+.esg-env   { border-top-color: #4A7C59; } /* verde per ambiente */
+.esg-social{ border-top-color: var(--color-terracotta); } /* terracotta per sociale */
+.esg-gov   { border-top-color: var(--color-gold); } /* oro per governance */
+
+.esg-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.esg-card h3 {
+  color: var(--color-terracotta);
+  margin-bottom: var(--space-md);
+}
+
+.esg-env h3   { color: #3A6B48; }
+.esg-gov h3   { color: #8B6914; }
+
+.esg-card p {
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+/* Elemento <details>: accordion nativo HTML senza JavaScript */
+.esg-details {
+  margin-top: var(--space-md);
+  border: 1px solid rgba(155, 94, 60, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* <summary>: parte visibile dell'accordion quando è chiuso */
+.esg-details summary {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-terracotta);
+  cursor: pointer;
+  /* cursor: pointer mostra la mano quando si passa sopra,
+     indicando che l'elemento è cliccabile */
+  background: rgba(155, 94, 60, 0.05);
+  list-style: none;
+  /* list-style: none rimuove il triangolo di default di <summary>
+     nei browser basati su WebKit */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  /* user-select: none impedisce la selezione accidentale del testo
+     quando si clicca ripetutamente */
+}
+
+/* Aggiunge un "+" personalizzato come indicatore */
+.esg-details summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  transition: transform var(--transition-fast);
+}
+
+/* Quando il details è aperto, ruota il "+" in "×" */
+.esg-details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.esg-details ul {
+  list-style: none;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.esg-details li {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  padding-left: var(--space-md);
+  position: relative;
+  line-height: 1.5;
+}
+
+.esg-details li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+}
+
+/* Barra di progresso personalizzata */
+.progress-block {
+  margin-top: var(--space-lg);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(155, 94, 60, 0.15);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--color-terracotta), var(--color-gold));
+  /* Gradiente nella barra: va da terracotta a oro, da sinistra a destra */
+  border-radius: var(--radius-pill);
+  transition: width 1s ease;
+  /* Anima la larghezza in 1 secondo: crea un effetto di "riempimento".
+     Per attivarlo all'entrata nello schermo servirebbe l'Intersection Observer API. */
+}
+
+
+/* ============================================================
+   12. SEZIONE OBIETTIVI
+   ============================================================ */
+
+/* Citazione in evidenza */
+.vision-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-style: italic;
+  color: var(--color-terracotta);
+  text-align: center;
+  padding: var(--space-xl) var(--space-2xl);
+  border-left: none;
+  position: relative;
+  margin-bottom: var(--space-2xl);
+  line-height: 1.6;
+}
+
+/* Virgolette decorative tramite pseudo-elemento */
+.vision-quote::before {
+  content: '"';
+  font-size: 8rem;
+  color: rgba(155, 94, 60, 0.1);
+  position: absolute;
+  top: -2rem;
+  left: var(--space-md);
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.vision-quote cite {
+  display: block;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: var(--space-md);
+  letter-spacing: 0.05em;
+}
+
+/* Griglia obiettivi futuri */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.goal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--color-gold);
+}
+
+.goal-icon {
+  font-size: 1.8rem;
+}
+
+.goal-item p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+
+/* ============================================================
+   13. SEZIONE DOWNLOAD
+   ============================================================ */
+
+.download-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--space-2xl);
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+}
+
+/* Card principale di download */
+.download-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  /* border con colore oro semi-trasparente per un tocco elegante */
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  transition: background var(--transition-base);
+}
+
+.download-card:hover {
+  background: rgba(255,255,255,0.09);
+}
+
+.download-icon {
+  font-size: 4rem;
+  flex-shrink: 0;
+  /* flex-shrink: 0 impedisce all'icona di ridursi
+     quando lo spazio è limitato */
+}
+
+.download-info {
+  flex: 1;
+  /* flex: 1 fa sì che questo elemento prenda tutto lo spazio
+     disponibile nel contenitore flex */
+}
+
+.download-info h3 {
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-xs);
+}
+
+.download-info > p {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+}
+
+/* Lista metadati del documento */
+.doc-meta {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.doc-meta li {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.doc-meta strong {
+  color: var(--color-gold-light);
+  font-weight: 500;
+  margin-right: 0.3rem;
+}
+
+/* Sezione repository GitHub */
+.repo-section {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+.repo-section h3 {
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-sm);
+  font-size: 1.2rem;
+}
+
+.repo-section > p {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-lg);
+}
+
+.repo-links {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+/* Blocco codice: stile terminale/shell */
+.code-block {
+  background: rgba(0,0,0,0.3);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-left: 3px solid var(--color-gold);
+}
+
+.code-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.code-block pre {
+  overflow-x: auto;
+  /* overflow-x: auto aggiunge scroll orizzontale se il codice
+     è più largo del contenitore */
+}
+
+.code-block code {
+  font-size: 0.85rem;
+  color: var(--color-gold-light);
+  line-height: 1.6;
+  white-space: pre;
+  /* white-space: pre preserva spazi e a capo come nel codice sorgente */
+}
+
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+
+.site-footer {
+  background: var(--color-dark);
+  color: var(--color-text-light);
+  padding: var(--space-2xl) 0 0;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-2xl);
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: var(--space-2xl);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: var(--space-sm);
+  line-height: 1.6;
+}
+
+.footer-brand a {
+  color: var(--color-gold);
+  font-size: 0.875rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-brand a:hover { color: var(--color-gold-light); }
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-md);
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col ul li {
+  margin-bottom: var(--space-xs);
+}
+
+.footer-col ul a {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.5);
+  transition: color var(--transition-fast);
+}
+
+.footer-col ul a:hover { color: var(--color-white); }
+
+.footer-col > p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+
+/* Barra inferiore del footer */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+}
+
+.footer-bottom small {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+}
+
+
+/* ============================================================
+   15. MEDIA QUERY (Responsive Design)
+   
+   Le media query applicano stili diversi in base alla larghezza
+   dello schermo. Usiamo un approccio "desktop-first" (gli stili
+   di base sono per desktop, le query restringono per schermi piccoli).
+   
+   Breakpoint standard usati:
+   - max-width: 1024px → Tablet landscape
+   - max-width: 768px  → Tablet portrait / Mobile landscape
+   - max-width: 480px  → Mobile portrait
+   
+   In alternativa esiste il metodo "mobile-first" (min-width),
+   considerato più moderno e performante perché il browser
+   applica meno CSS su dispositivi a bassa potenza.
+   ============================================================ */
+
+/* ---- TABLET LANDSCAPE (schermo fino a 1024px) ---- */
+@media (max-width: 1024px) {
+
+  /* Le variabili di spaziatura si riducono su schermi più piccoli */
+  :root {
+    --space-3xl: 5rem;
+    --space-2xl: 3rem;
+  }
+
+  /* 3 colonne → 2 colonne per i KPI */
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 3 colonne → 1 colonna per il report overview */
+  .report-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* 3 colonne → 2 colonne per gli obiettivi */
+  .goals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer: 3 colonne → 2 colonne */
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    /* grid-column: 1 / -1 fa occupare all'elemento tutta la larghezza
+       della griglia (dalla prima all'ultima colonna). */
+  }
+}
+
+
+/* ---- TABLET PORTRAIT / MOBILE LANDSCAPE (fino a 768px) ---- */
+@media (max-width: 768px) {
+
+  /* La navigazione viene nascosta su mobile.
+     In un progetto reale andrebbe sostituita con un menu hamburger. */
+  .main-nav {
+    display: none;
+  }
+
+  /* 2 colonne → 1 colonna */
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Disabilita il position: sticky su mobile perché non è necessario
+     con layout a colonna singola */
+  .info-card {
+    position: static;
+  }
+
+  /* 3 colonne ESG → 1 colonna */
+  .esg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 2 colonne KPI → 1 colonna */
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Download card: layout verticale invece che orizzontale */
+  .download-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .doc-meta {
+    align-items: center;
+  }
+
+  /* Hero: bottoni affiancati → uno sotto l'altro */
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Footer: tutto in colonna singola */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  /* Quote: margini ridotti su mobile */
+  .vision-quote {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .vision-quote::before {
+    display: none; /* nasconde le grandi virgolette decorative */
+  }
+}
+
+
+/* ---- MOBILE PORTRAIT (fino a 480px) ---- */
+@media (max-width: 480px) {
+
+  :root {
+    --space-3xl: 3.5rem;
+    --space-2xl: 2rem;
+  }
+
+  /* Su smartphone piccoli, i KPI vanno in singola colonna */
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Gli obiettivi vanno in singola colonna */
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bottoni a larghezza piena su mobile */
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .repo-links {
+    flex-direction: column;
+  }
+
+  .repo-links .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ============================================================
+   UTILITY CLASSES
+   Classi riutilizzabili per casi specifici.
+   Seguono la convenzione BEM o Atomic CSS di usare
+   classi singole con uno scopo preciso.
+   ============================================================ */
+
+/* Testo allineato al centro */
+.text-center { text-align: center; }
+
+/* Nasconde visivamente ma mantiene accessibile agli screen reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PROGETTO DI TESI - CANTINE VITEVIS
+  Pagina web per la comunicazione della sostenibilità
+  e il download del Bilancio di Sostenibilità 2024/2025
+  
+  STRUTTURA DEL FILE:
+  1. <head>    → metadati, font Google, link al CSS
+  2. <header>  → barra di navigazione superiore
+  3. <section id="hero">      → sezione introduttiva con titolo e CTA
+  4. <section id="chi-siamo"> → contesto aziendale e storia
+  5. <section id="report-overview"> → resoconto del bilancio di sostenibilità
+  6. <section id="kpi">       → indicatori chiave ESG (KPI numerici)
+  7. <section id="aree-esg">  → tre pilastri: Ambiente, Sociale, Governance
+  8. <section id="download">  → download del report PDF
+  9. <footer>  → informazioni finali
+  ============================================================
+-->
+<html lang="it">
+
+<head>
+  <!-- --------------------------------------------------------
+    META TAG
+    charset UTF-8: consente la corretta visualizzazione di tutti
+    i caratteri italiani (accenti, ecc.)
+    
+    viewport: fondamentale per il responsive design. 
+    "width=device-width" adatta la larghezza al dispositivo;
+    "initial-scale=1.0" impedisce lo zoom automatico su mobile.
+  -------------------------------------------------------- -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- --------------------------------------------------------
+    TITOLO E DESCRIZIONE
+    Il <title> appare nella scheda del browser e nei risultati
+    di ricerca. La description è usata dai motori di ricerca.
+  -------------------------------------------------------- -->
+  <title>Cantine Vitevis – Sostenibilità 2024/2025</title>
+  <meta name="description"
+    content="Scopri il Bilancio di Sostenibilità 2024/2025 di Cantine Vitevis. Impegno per l'ambiente, il sociale e il territorio del Veneto vitivinicolo." />
+
+  <!-- --------------------------------------------------------
+    FONT GOOGLE
+    Importiamo due font tramite Google Fonts (CDN esterna):
+    - "Cormorant Garamond": serif elegante per titoli, richiama
+      l'estetica del vino e del territorio, simile al font del
+      materiale istituzionale Vitevis.
+    - "Jost": sans-serif moderno e leggibile per il corpo del testo,
+      ottima alternativa a Inter che mantiene carattere proprio.
+    
+    Il parametro display=swap garantisce che il testo sia
+    visibile anche mentre il font carica (performance UX).
+  -------------------------------------------------------- -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- --------------------------------------------------------
+    COLLEGAMENTO AL FOGLIO DI STILE CSS ESTERNO
+    href="style.css" → percorso relativo: il file style.css
+    deve trovarsi nella stessa cartella di index.html.
+    rel="stylesheet" → indica al browser il tipo di risorsa.
+  -------------------------------------------------------- -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+    HEADER / NAVIGAZIONE
+    Il tag <header> rappresenta semanticamente l'intestazione 
+    della pagina. Contiene il logo testuale e il menu di 
+    navigazione ancorato alle sezioni della stessa pagina.
+    
+    USO DI <nav>: elemento semantico HTML5 che identifica un
+    blocco di link di navigazione principale.
+    
+    I link con "#id" fanno scroll alle sezioni corrispondenti;
+    questo tipo di navigazione si chiama "in-page navigation" 
+    o "anchor navigation".
+  ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Logo testuale: usa un <a> per tornare in cima alla pagina -->
+      <a href="#" class="logo" aria-label="Vai alla homepage di Cantine Vitevis">
+        <span class="logo-v">V</span>ITEVIS
+        <span class="logo-sub">CANTINE</span>
+      </a>
+
+      <!-- 
+        Navigazione principale
+        aria-label: attributo di accessibilità che descrive il 
+        blocco nav agli screen reader per persone ipovedenti.
+      -->
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <ul>
+          <li><a href="#chi-siamo">Chi siamo</a></li>
+          <li><a href="#report-overview">Il Report</a></li>
+          <li><a href="#aree-esg">Sostenibilità</a></li>
+          <li><a href="#download" class="nav-cta">Scarica il Report</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- fine header -->
+
+
+  <!-- ============================================================
+    SEZIONE HERO (INTRODUTTIVA)
+    La sezione hero è la prima cosa che l'utente vede.
+    Il suo scopo è catturare l'attenzione e comunicare 
+    immediatamente l'identità e il messaggio principale.
+    
+    STRUTTURA:
+    - Un overlay semitrasparente per garantire la leggibilità 
+      del testo sopra lo sfondo (applicato via CSS).
+    - Un <h1>: esiste un solo h1 per pagina, è il titolo 
+      principale e ha valore SEO.
+    - Un <p> descrittivo.
+    - Due CTA (Call To Action): bottone primario e secondario.
+    
+    Il tag <section> con id permette la navigazione ancorata
+    dall'header.
+  ============================================================ -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <!-- 
+        Il tag <small> viene usato per indicazioni di contesto,
+        qui mostra l'anno del report. Non è un titolo semantico.
+      -->
+      <small class="hero-eyebrow">Bilancio di Sostenibilità 2024 / 2025</small>
+
+      <!-- h1: titolo principale della pagina, uno solo per documento -->
+      <h1 id="hero-title">
+        Storie di Persone<br />e Territori
+      </h1>
+
+      <p class="hero-description">
+        Cantine Vitevis: una cooperativa agricola del Veneto che unisce oltre 1.241 soci viticoltori
+        in un percorso di crescita sostenibile, responsabile e condivisa.
+      </p>
+
+      <!-- 
+        I bottoni CTA usano il tag <a> con href ancorato.
+        La classe "btn-primary" e "btn-secondary" definiscono
+        due stili distinti nel CSS.
+        
+        role="button" non è necessario su un <a> con href,
+        ma aggiungere classi descrittive aiuta la leggibilità del codice.
+      -->
+      <div class="hero-actions">
+        <a href="#report-overview" class="btn btn-primary">Esplora il Report</a>
+        <a href="#download" class="btn btn-secondary">Scarica il PDF</a>
+      </div>
+    </div>
+
+    
+
+  </section>
+  <!-- fine sezione hero -->
+
+
+  <!-- ============================================================
+    SEZIONE "CHI SIAMO"
+    Contesto aziendale: storia, struttura cooperativa, territorio.
+    
+    Usa un layout a due colonne (definito nel CSS con CSS Grid):
+    - Colonna sinistra: testo narrativo
+    - Colonna destra: box con i dati chiave dell'azienda
+    
+    
+  ============================================================ -->
+  <section id="chi-siamo" class="section section-light" aria-labelledby="chi-siamo-title">
+    <div class="container">
+
+      <!-- 
+        Intestazione di sezione: pattern comune con eyebrow (testo
+        piccolo sopra), titolo h2, e linea decorativa.
+        Un solo h1 per pagina; le sezioni usano h2.
+      -->
+      <div class="section-header">
+        <span class="section-eyebrow">Identità e Governance</span>
+        <h2 id="chi-siamo-title">Chi è Cantine Vitevis</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- 
+        Layout a griglia: due colonne su desktop, una su mobile.
+        La gestione responsive è nel CSS con @media query.
+      -->
+      <div class="two-col-grid">
+
+        <!-- Colonna testuale -->
+        <div class="text-col">
+          <p class="lead">
+            Cantine Vitevis è una <strong>Società Cooperativa Agricola</strong> con sede legale
+            a Montecchio Maggiore (VI), nata ufficialmente il <strong>1° luglio 2015</strong>
+            dalla fusione di tre storiche cantine del territorio vicentino.
+          </p>
+
+          <p>
+            Il nome "Vitevis" deriva dal latino <em>vite vis</em>, ovvero "la forza della vite":
+            un richiamo alla robustezza del vitigno, alla resilienza del territorio e delle persone
+            che lo abitano. La <strong>V</strong> del logo richiama un grappolo stilizzato e racchiude
+            la pianta della Villa Rotonda di Andrea Palladio, simbolo del legame con la cultura veneta.
+          </p>
+
+          <p>
+            La cooperativa riunisce <strong>quattro cantine storiche</strong>:
+          </p>
+
+          <!-- 
+            Lista non ordinata <ul> per le quattro cantine.
+            Semanticamente corretta: si tratta di un elenco 
+            senza ordine di importanza specifico.
+          -->
+          <ul class="cantina-list">
+            <li>
+              <strong>Cantina Colli Vicentini</strong> di Montecchio Maggiore
+              <span>(fondata nel 1955 — sede legale di Vitevis)</span>
+            </li>
+            <li>
+              <strong>Cantina di Gambellara</strong>
+              <span>(fondata nel 1947 — produzione biologica e biodinamica)</span>
+            </li>
+            <li>
+              <strong>Cantina di Castelnuovo del Garda</strong>
+              <span>(fondata nel 1958 — Bardolino, Custoza, Lugana DOC)</span>
+            </li>
+            <li>
+              <strong>Cantina Val Leogra</strong> di Malo
+              <span>(fondata nel 1961 — interamente dedicata al biologico)</span>
+            </li>
+          </ul>
+
+          <p>
+            Vitevis non gestisce direttamente i vigneti: la coltivazione è affidata ai soci
+            viticoltori, assistiti dall'ufficio agronomico interno. La cooperativa si occupa
+            delle fasi successive: raccolta, vinificazione, affinamento, imbottigliamento
+            e commercializzazione, garantendo tracciabilità e valorizzazione del lavoro dei soci.
+          </p>
+
+          <p>
+            I vini sono destinati a <strong>50 mercati esteri</strong>. Nel 2024–2025,
+            il 59% del fatturato proviene dall'Italia e il 41% dall'export, con i principali
+            mercati esteri nel Regno Unito (26%), Germania (14%), Stati Uniti (12%)
+            e Australia (11%).
+          </p>
+        </div>
+        <!-- fine colonna testuale -->
+
+        <!-- 
+          Colonna con card dei dati aziendali.
+          Usa una classe "info-card" stilizzata nel CSS.
+        -->
+        <div class="info-col">
+          <div class="info-card">
+            <h3 class="info-card-title">Vitevis in cifre</h3>
+            <p class="info-card-subtitle">Anno fiscale 01/08/2024 – 31/07/2025</p>
+
+            <!-- 
+              Lista di definizioni <dl> con <dt> (termine) e <dd> (definizione).
+              Semanticamente la scelta più corretta per coppie etichetta-valore.
+            -->
+            <dl class="stats-dl">
+              <dt>Fatturato totale</dt>
+              <dd>€ 69.648.090</dd>
+
+              <dt>Soci viticoltori</dt>
+              <dd>1.241</dd>
+
+              <dt>Ettari di vigneti</dt>
+              <dd>2.700</dd>
+
+              <dt>Bottiglie prodotte</dt>
+              <dd>17.645.542</dd>
+
+              <dt>Dipendenti</dt>
+              <dd>107</dd>
+
+              <dt>Nuove assunzioni</dt>
+              <dd>15</dd>
+
+              <dt>Fornitori attivi</dt>
+              <dd>1.018</dd>
+
+              <dt>Certificazioni</dt>
+              <dd>6</dd>
+
+              <dt>Mercati esteri</dt>
+              <dd>50</dd>
+            </dl>
+
+            <!-- Badge rating di legalità -->
+            <div class="legalita-badge">
+              <span class="badge-icon" aria-hidden="true">★★★</span>
+              <div>
+                <strong>Rating di Legalità</strong>
+                <p>Attribuito dall'AGCM – valido fino al 29/10/2026</p>
+              </div>
+            </div>
+          </div>
+          <!-- fine info-card -->
+        </div>
+        <!-- fine colonna info -->
+
+      </div>
+      <!-- fine two-col-grid -->
+
+    </div>
+    <!-- fine container -->
+  </section>
+  <!-- fine sezione chi-siamo -->
+
+
+  <!-- ============================================================
+    SEZIONE "REPORT OVERVIEW"
+    Resoconto narrativo dell'ultimo Bilancio di Sostenibilità.
+    
+    Questa sezione spiega:
+    - Cos'è il bilancio, come è stato redatto, lo standard GRI
+    - I temi materiali identificati
+    - I principali risultati raggiunti nel triennio
+    
+    Sfondo scuro ("section-dark") per alternare visivamente
+    le sezioni e guidare la lettura dell'utente.
+  ============================================================ -->
+  <section id="report-overview" class="section section-dark" aria-labelledby="report-title">
+    <div class="container">
+
+      <div class="section-header section-header-light">
+        <span class="section-eyebrow">Resoconto del Report</span>
+        <h2 id="report-title">Il Bilancio di Sostenibilità 2024/2025</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- 
+        Layout "report-grid": tre blocchi affiancati su desktop,
+        uno sotto l'altro su mobile. Ogni blocco è un <article>
+        semanticamente autonomo con un argomento specifico.
+        <article> è usato per contenuto autonomo e significativo.
+      -->
+      <div class="report-grid">
+
+        <!-- Blocco 1: Metodo e standard -->
+        <article class="report-block">
+          <div class="report-block-icon" aria-hidden="true">📋</div>
+          <h3>Metodologia e Standard</h3>
+          <p>
+            Questa è la <strong>seconda edizione</strong> del Bilancio di Sostenibilità di Vitevis
+            redatta seguendo le linee guida internazionali <strong>GRI Standards</strong>
+            (approccio "with reference"), aggiornati nel 2023.
+          </p>
+          <p>
+            Il documento copre il periodo <strong>01/08/2024 – 31/07/2025</strong> e include
+            dati comparativi del triennio 2023–2025. Il Valore Aggiunto è calcolato secondo
+            lo standard italiano <strong>GBS</strong> (Bilancio Sociale).
+          </p>
+          <p>
+            Il report non è stato sottoposto ad assurance esterna ma è stato approvato
+            dalla Direzione Generale. Tiene in considerazione le richieste del D.Lgs. 254/2016
+            per le comunicazioni di carattere non finanziario.
+          </p>
+        </article>
+
+        <!-- Blocco 2: Analisi di materialità -->
+        <article class="report-block">
+          <div class="report-block-icon" aria-hidden="true">🎯</div>
+          <h3>Temi Materiali Identificati</h3>
+          <p>
+            L'analisi di materialità è stata condotta secondo il <strong>GRI 3 (v.2021)</strong>
+            con un approccio <em>inside-out</em> focalizzato sugli impatti che le attività
+            di Vitevis generano verso l'esterno e sui propri stakeholder.
+          </p>
+          <p>I temi materiali con punteggio superiore a 3,5 su 5 sono:</p>
+          <!-- 
+            Lista ordinata <ol>: corretta per una graduatoria o una lista
+            con ordine di rilevanza identificato dall'analisi.
+          -->
+          <ol class="material-topics">
+            <li>Gestione della risorsa idrica</li>
+            <li>Tutela della biodiversità e del territorio</li>
+            <li>Benessere dei dipendenti</li>
+            <li>Salute e sicurezza dei lavoratori</li>
+            <li>Rapporto con i Soci</li>
+            <li>Qualità del prodotto e soddisfazione del cliente</li>
+            <li>Rapporti con il territorio</li>
+          </ol>
+        </article>
+
+        <!-- Blocco 3: Principali risultati -->
+        <article class="report-block">
+          <div class="report-block-icon" aria-hidden="true">🏆</div>
+          <h3>Principali Risultati Raggiunti</h3>
+          <p>
+            Rispetto agli obiettivi del triennio precedente, Vitevis ha conseguito
+            risultati concreti e misurabili in tutti e tre i pilastri ESG:
+          </p>
+          <ul class="results-list">
+            <li>Nuovo impianto di microfiltrazione a Castelnuovo del Garda
+              (−50% consumi idrici da gen–lug 2025 vs. stesso periodo 2024)</li>
+            <li>100% energia elettrica rinnovabile acquistata da gennaio 2025</li>
+            <li>Riduzione emissioni Scope 1+2 del <strong>−38,4%</strong> dal 2023</li>
+            <li>Riduzione rifiuti indifferenziati del <strong>−21,6%</strong>,
+              superando l'obiettivo del 10%</li>
+            <li>100% cartoni FSC® certificati per l'imbottigliamento</li>
+            <li>Accordo integrativo aziendale firmato con i sindacati (gen. 2024)</li>
+            <li>Piano welfare aziendale: buoni pasto, flessibilità oraria,
+              previdenza complementare</li>
+            <li>Certificazione EQUALITAS estesa a Gambellara e Castelnuovo del Garda</li>
+          </ul>
+        </article>
+
+      </div>
+      <!-- fine report-grid -->
+
+    </div>
+    <!-- fine container -->
+  </section>
+  <!-- fine sezione report-overview -->
+
+
+  <!-- ============================================================
+    SEZIONE KPI (KEY PERFORMANCE INDICATORS)
+    Mostra i numeri chiave della sostenibilità in modo visivo,
+    con grandi cifre e descrizioni brevi.
+    
+    I KPI rendono immediatamente comprensibile la performance
+    dell'azienda anche a chi non ha letto il report completo.
+    
+    Tecnica CSS usata: una griglia a 4 colonne su desktop
+    che si riduce a 2 su tablet e 2 su mobile.
+  ============================================================ -->
+  <section id="kpi" class="section section-terracotta" aria-labelledby="kpi-title">
+    <div class="container">
+
+      <div class="section-header section-header-light">
+        <span class="section-eyebrow">Highlights 2025</span>
+        <h2 id="kpi-title">I Numeri della Sostenibilità</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- 
+        Griglia KPI: ogni <div class="kpi-card"> è una scheda.
+        Il numero grande è un elemento puramente visivo; 
+        l'accessibilità è garantita dal testo descrittivo sottostante.
+      -->
+      <div class="kpi-grid">
+
+        <div class="kpi-card">
+          <!-- aria-hidden="true" sul numero evita che lo screen reader
+               legga solo il numero senza contesto -->
+          <div class="kpi-number" aria-hidden="true">−38,4%</div>
+          <div class="kpi-label">
+            Riduzione emissioni CO₂<br />Scope 1+2 (2023→2025)
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">1.515</div>
+          <div class="kpi-label">
+            tCO₂-eq emissioni<br />Scope 1+2 Market Based
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">100%</div>
+          <div class="kpi-label">
+            Energia elettrica acquistata<br />da fonti rinnovabili (da gen. 2025)
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">−21,6%</div>
+          <div class="kpi-label">
+            Rifiuti indifferenziati<br />da imballaggi misti (vs 2024)
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">60%+</div>
+          <div class="kpi-label">
+            Superficie vitata certificata<br />SQNPI (produzione integrata)
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">95%</div>
+          <div class="kpi-label">
+            Fornitori italiani<br />(59% dalla regione Veneto)
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">2.303</div>
+          <div class="kpi-label">
+            Ore di formazione<br />erogate ai dipendenti
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-number" aria-hidden="true">6</div>
+          <div class="kpi-label">
+            Certificazioni ottenute<br />(EQUALITAS, IFS, BRCGS, SQNPI…)
+          </div>
+        </div>
+
+      </div>
+      <!-- fine kpi-grid -->
+
+    </div>
+    <!-- fine container -->
+  </section>
+  <!-- fine sezione kpi -->
+
+
+  <!-- ============================================================
+    SEZIONE "AREE ESG"
+    I tre pilastri della sostenibilità: Ambiente, Sociale, Economia.
+    ESG = Environmental, Social, Governance.
+    
+    Ogni pilastro è un <article> con:
+    - Un'icona emoji (decorativa, aria-hidden)
+    - Un titolo h3
+    - Un testo descrittivo
+    - Una lista di azioni concrete
+    
+    Layout: una colonna per pilastro su desktop (flexbox/grid).
+    
+    Il fondo è bianco ("section-light") per alternanza visiva.
+    L'acronimo ESG sta per Environmental, Social, Governance.
+  ============================================================ -->
+  <section id="aree-esg" class="section section-light" aria-labelledby="esg-title">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-eyebrow">I Tre Pilastri ESG</span>
+        <h2 id="esg-title">Il Nostro Impegno per la Sostenibilità</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- 
+        Griglia ESG a tre colonne. Su mobile diventa una colonna
+        grazie alle @media query nel CSS.
+      -->
+      <div class="esg-grid">
+
+        <!-- ---- PILASTRO AMBIENTE ---- -->
+        <article class="esg-card esg-env">
+          <div class="esg-icon" aria-hidden="true">🌿</div>
+          <h3>Ambiente</h3>
+
+          <p>
+            Vitevis adotta un approccio proattivo alla sostenibilità ambientale,
+            integrando energie rinnovabili, pratiche biologiche certificate e
+            sistemi di monitoraggio avanzati per ridurre l'impatto su acqua,
+            suolo e atmosfera.
+          </p>
+
+          <!-- 
+            <details> e <summary>: elementi HTML nativi che creano
+            un pannello espandibile SENZA JavaScript.
+            Il browser gestisce l'apertura/chiusura autonomamente.
+            Ottimo per accessibilità: funziona con tastiera e screen reader.
+          -->
+          <details class="esg-details">
+            <summary>Principali azioni intraprese</summary>
+            <ul>
+              <li>Installazione di pannelli fotovoltaici in tutti gli stabilimenti</li>
+              <li>100% energia elettrica rinnovabile con Garanzia d'Origine (da gen. 2025)</li>
+              <li>2 auto aziendali elettriche con colonnine di ricarica aperte ai clienti</li>
+              <li>19 stazioni meteo Sencrop nei vigneti per l'irrigazione di precisione</li>
+              <li>Bollettino di irrigazione quindicinale inviato ai soci viticoltori</li>
+              <li>Progetto SOVANO: LCA della filiera uva-vino con l'Università di Padova</li>
+              <li>Confusione sessuale contro la tignoletta della vite (no pesticidi)</li>
+              <li>Acquisto di cartoni esclusivamente certificati FSC®</li>
+              <li>Riduzione −21,6% dei rifiuti indifferenziati da imballaggi</li>
+              <li>Certificazione biologica (Reg. UE 2018/848) per tutti e 4 i siti</li>
+            </ul>
+          </details>
+
+          <!-- 
+            Barra di progresso personalizzata.
+            Il valore reale è espresso nell'attributo aria-valuenow 
+            per l'accessibilità; lo stile visivo è nel CSS.
+          -->
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Superficie vitata certificata SQNPI</span>
+              <span>60%+</span>
+            </div>
+            <div class="progress-bar" role="progressbar"
+              aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 60%"></div>
+            </div>
+          </div>
+
+        </article>
+        <!-- fine pilastro ambiente -->
+
+        <!-- ---- PILASTRO SOCIALE ---- -->
+        <article class="esg-card esg-social">
+          <div class="esg-icon" aria-hidden="true">🤝</div>
+          <h3>Sociale</h3>
+
+          <p>
+            Le persone sono al centro del modello cooperativo di Vitevis:
+            dai 1.241 soci viticoltori ai 107 dipendenti, fino alle comunità
+            locali. L'impegno sociale si traduce in welfare concreto,
+            formazione continua e sponsorizzazioni territoriali.
+          </p>
+
+          <details class="esg-details">
+            <summary>Principali azioni intraprese</summary>
+            <ul>
+              <li>Accordo integrativo con i sindacati (gennaio 2024): piano welfare, buoni pasto,
+                flessibilità oraria per genitori di bambini fino a 3 anni</li>
+              <li>Premio maternità/paternità alla nascita</li>
+              <li>Piano di welfare aziendale su piattaforma digitale dedicata</li>
+              <li>2.303 ore di formazione erogate nel 2025</li>
+              <li>Programma Lean Thinking / Kaizen per miglioramento continuo</li>
+              <li>Vitevis Academy per la formazione dei soci giovani</li>
+              <li>"Vitevis in Campo": giornata formativa per 150 soci viticoltori</li>
+              <li>Questionari ESG a tutti i fornitori; codice etico condiviso</li>
+              <li>Donazione veicolo per disabili (Progetto Mobilità – Fondazione Progetti del Cuore)</li>
+              <li>Donazione a Medici Senza Frontiere per ospedale gonfiabile</li>
+              <li>Sponsorizzazioni: Teatro Comunale di Vicenza, Lanerossi Vicenza Calcio,
+                Verona Volley, Garda Festival, WItaly Emergente Chef</li>
+              <li>Borse di studio all'Istituto Agrario "Trentin" di Lonigo</li>
+            </ul>
+          </details>
+
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Dipendenti a tempo indeterminato</span>
+              <span>92%</span>
+            </div>
+            <div class="progress-bar" role="progressbar"
+              aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 92%"></div>
+            </div>
+          </div>
+
+        </article>
+        <!-- fine pilastro sociale -->
+
+        <!-- ---- PILASTRO GOVERNANCE / ECONOMIA ---- -->
+        <article class="esg-card esg-gov">
+          <div class="esg-icon" aria-hidden="true">⚖️</div>
+          <h3>Governance ed Economia</h3>
+
+          <p>
+            Il modello cooperativo garantisce una governance trasparente
+            e partecipata. Il Consiglio di Amministrazione, composto da
+            19 membri eletti dai soci, supervisiona le strategie ESG.
+            La performance economica è distribuita tra tutti gli stakeholder.
+          </p>
+
+          <details class="esg-details">
+            <summary>Principali azioni intraprese</summary>
+            <ul>
+              <li>Adozione del Modello Organizzativo D.Lgs. 231/01 (dal luglio 2020)</li>
+              <li>Codice Etico approvato e diffuso a tutti i collaboratori</li>
+              <li>Rating di Legalità ★★★+ (AGCM, valido fino al 29/10/2026)</li>
+              <li>Iscrizione alla Rete del Lavoro Agricolo di Qualità</li>
+              <li>Rivoluzione digitale (ERP, MES, WMS, Cantina, Punti Vendita) da agosto 2024</li>
+              <li>Valore Aggiunto Globale Netto 2025: € 6.464.566</li>
+              <li>Fatturato export in crescita del +13% vs 2023</li>
+              <li>Nessuna non conformità normativa o di etichettatura registrata nel 2025</li>
+              <li>Certificazione IFS e BRCGS per la sicurezza alimentare</li>
+              <li>Certificazione DLG TS Process-Wine per lo stabilimento di Montecchio</li>
+            </ul>
+          </details>
+
+          <div class="progress-block">
+            <div class="progress-label">
+              <span>Valore Aggiunto destinato ai dipendenti</span>
+              <span>~93%</span>
+            </div>
+            <div class="progress-bar" role="progressbar"
+              aria-valuenow="93" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 93%"></div>
+            </div>
+          </div>
+
+        </article>
+        <!-- fine pilastro governance -->
+
+      </div>
+      <!-- fine esg-grid -->
+
+    </div>
+    <!-- fine container -->
+  </section>
+  <!-- fine sezione aree-esg -->
+
+
+  <!-- ============================================================
+    SEZIONE OBIETTIVI FUTURI
+    Breve citazione degli obiettivi per il triennio 2026–2028.
+    Sezione visivamente semplice, centrata, con sfondo neutro.
+  ============================================================ -->
+  <section id="obiettivi" class="section section-cream" aria-labelledby="obiettivi-title">
+    <div class="container container-narrow">
+
+      <div class="section-header">
+        <span class="section-eyebrow">Triennio 2026–2028</span>
+        <h2 id="obiettivi-title">I Prossimi Obiettivi</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- 
+        <blockquote>: tag semantico per citazioni o frasi in evidenza.
+        Usato qui per mettere in risalto la visione futura.
+      -->
+      <blockquote class="vision-quote">
+        "La sostenibilità è un percorso, non un punto di arrivo.
+        Ogni scelta incide sul futuro della nostra cooperativa e della terra che ci ospita."
+        <cite>— Silvano Nicolato, Presidente Cantine Vitevis</cite>
+      </blockquote>
+
+      <!-- 
+        Grid degli obiettivi futuri: ogni <div class="goal-item">
+        rappresenta un obiettivo con icona e testo.
+      -->
+      <div class="goals-grid">
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">💧</div>
+          <p>Nuovo impianto di microfiltrazione per ridurre i consumi idrici
+            nell'imbottigliamento</p>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">♻️</div>
+          <p>Linea di vini con materiali interamente riciclati e riciclabili
+            (cartone, etichetta, tappo)</p>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">🏭</div>
+          <p>Revamping della linea di imbottigliamento a Montecchio Maggiore:
+            +25% efficienza produttiva</p>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">📱</div>
+          <p>Sistema di prenotazione digitale per i conferimenti vendemmiali
+            dei soci viticoltori</p>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">🫙</div>
+          <p>Proseguire la riduzione del peso del vetro delle bottiglie utilizzate</p>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-icon" aria-hidden="true">🎓</div>
+          <p>Incrementare le attività di formazione soft skill per tutti i dipendenti</p>
+        </div>
+
+      </div>
+      <!-- fine goals-grid -->
+
+    </div>
+    <!-- fine container -->
+  </section>
+  <!-- fine sezione obiettivi -->
+
+
+  <!-- ============================================================
+    SEZIONE DOWNLOAD
+    Cuore del progetto: consente all'utente di scaricare
+    il Bilancio di Sostenibilità in formato PDF.
+    
+    FUNZIONAMENTO DEL DOWNLOAD:
+    Il tag <a> con l'attributo "download" istruisce il browser
+    a scaricare il file invece di aprirlo.
+    
+    - href="report/vitevis-bilancio-sostenibilita-2024-2025.pdf"
+      → percorso relativo al file PDF nella cartella /report
+    - download="Vitevis-BilancioSostenibilita-2024-2025.pdf"
+      → nome del file che verrà salvato sul computer dell'utente
+      (si può omettere il valore per usare il nome del file originale)
+    
+    NOTA PER LA TESI: 
+    Per funzionare correttamente, il PDF deve essere 
+    fisicamente presente nella cartella /report del progetto.
+    In un contesto di server web (es. Netlify, GitHub Pages),
+    il file viene servito direttamente dalla directory del progetto.
+  ============================================================ -->
+  <section id="download" class="section section-dark" aria-labelledby="download-title">
+    <div class="container container-narrow">
+
+      <div class="section-header section-header-light">
+        <span class="section-eyebrow">Documenti Ufficiali</span>
+        <h2 id="download-title">Scarica il Report di Sostenibilità</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <p class="download-intro">
+        Il Bilancio di Sostenibilità è il documento ufficiale con cui Cantine Vitevis
+        rendiconta le proprie attività in ambito ambientale, sociale ed economico.
+        Consultalo nella sua versione completa o accedi al repository del progetto.
+      </p>
+
+      <!-- 
+        Card di download: contiene informazioni sul documento
+        e il bottone per il download.
+      -->
+      <div class="download-card">
+
+        <!-- Icona PDF (emoji decorativa, nascosta agli screen reader) -->
+        <div class="download-icon" aria-hidden="true">📄</div>
+
+        <div class="download-info">
+          <h3>Bilancio di Sostenibilità 2024/2025</h3>
+          <p>Cantine Vitevis – Società Cooperativa Agricola</p>
+
+          <!-- Lista di metadati del documento -->
+          <ul class="doc-meta">
+            <li><strong>Periodo:</strong> 01 agosto 2024 – 31 luglio 2025</li>
+            <li><strong>Standard:</strong> GRI Standards (with reference), GBS</li>
+            <li><strong>Curato da:</strong> Ufficio Qualità e Sostenibilità</li>
+            <li><strong>Approvato da:</strong> Direzione Generale</li>
+            <li><strong>Formato:</strong> PDF</li>
+          </ul>
+        </div>
+
+        <!-- 
+          BOTTONE DI DOWNLOAD
+          
+          L'attributo "download" è la chiave: senza di esso,
+          il browser potrebbe aprire il PDF invece di scaricarlo.
+          
+          Su browser moderni il comportamento con "download" è:
+          → Chrome/Edge/Firefox: scarica direttamente
+          → Safari: apre in una nuova scheda (comportamento nativo)
+          
+          La classe "btn-download" applica uno stile specifico nel CSS.
+        -->
+        <a
+          href="report/vitevis-bilancio-sostenibilita-2024-2025.pdf"
+          download="Vitevis-BilancioSostenibilita-2024-2025.pdf"
+          class="btn btn-download"
+          aria-label="Scarica il Bilancio di Sostenibilità 2024/2025 di Cantine Vitevis in formato PDF">
+          Scarica il PDF
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+
+      </div>
+      <!-- fine download-card -->
+
+      
+      
+
+  <!-- ============================================================
+    FOOTER
+    Chiusura della pagina con informazioni istituzionali,
+    link al sito ufficiale e nota accademica.
+    
+    <footer>: elemento semantico HTML5 per il piè di pagina.
+    Il <footer> può contenere copyright, link secondari,
+    informazioni di contatto.
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- Colonna logo e descrizione breve -->
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">
+          <span class="logo-v">V</span>ITEVIS
+        </div>
+        <p>Cantine Vitevis – Società Cooperativa Agricola<br />
+          Viale Europa, 151 – 36075 Montecchio Maggiore (VI)</p>
+        <p>
+          <a href="https://www.vitevis.com" target="_blank" rel="noopener noreferrer">
+            www.vitevis.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Colonna link rapidi -->
+      <div class="footer-col">
+        <h4>Navigazione</h4>
+        <ul>
+          <li><a href="#chi-siamo">Chi siamo</a></li>
+          <li><a href="#report-overview">Il Report</a></li>
+          <li><a href="#aree-esg">Sostenibilità ESG</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonna informazioni tesi -->
+      <div class="footer-col">
+        <h4>Progetto Accademico</h4>
+        <p>
+          Questa pagina è stata sviluppata come progetto di tesi di laurea.
+          Analizza il Bilancio di Sostenibilità 2024/2025 di Cantine Vitevis
+          come impresa del settore primario.
+        </p>
+        <p>Il codice è commentato e disponibile su GitHub.</p>
+      </div>
+
+    </div>
+    <!-- fine footer-inner -->
+
+    <!-- 
+      Barra copyright: in fondo al footer.
+      <small>: tag semantico per testo di piccole dimensioni
+      come note legali e copyright.
+    -->
+    <div class="footer-bottom">
+      <small>
+        © 2025 Progetto di Tesi – Dati e contenuti: Cantine Vitevis S.c.a. –
+        Bilancio di Sostenibilità 2024/2025
+      </small>
+    </div>
+
+  </footer>
+  <!-- fine footer -->
+
+
+  <!-- ============================================================
+    JAVASCRIPT (inline, minimo)
+    
+    Un solo blocco script, posizionato ALLA FINE del <body>
+    per non bloccare il rendering della pagina.
+    
+    Motivo: il browser esegue il JS in modo sincrono; se fosse
+    nell'<head>, bloccherebbe il caricamento del contenuto visivo.
+    
+    FUNZIONALITÀ:
+    1. Scroll fluido per i link di navigazione ancorati
+    2. Header che cambia stile allo scroll (effetto sticky)
+  ============================================================ -->
+  <script>
+    /**
+     * SMOOTH SCROLL
+     * Intercetta i clic su tutti i link interni (href che inizia con "#")
+     * e usa scrollIntoView() per uno scorrimento animato.
+     * 
+     * querySelectorAll: restituisce tutti gli elementi che corrispondono
+     * al selettore CSS passato come argomento.
+     * 
+     * forEach: itera su ogni elemento trovato.
+     * 
+     * addEventListener('click', fn): registra un gestore per l'evento clic.
+     * 
+     * e.preventDefault(): impedisce il comportamento di default del link
+     * (il salto istantaneo alla sezione).
+     */
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: 'smooth',    // scorrimento animato
+            block: 'start'         // allinea il top dell'elemento alla finestra
+          });
+        }
+      });
+    });
+
+    /**
+     * HEADER STICKY / SCROLLED
+     * Aggiunge la classe CSS "scrolled" all'header quando l'utente
+     * scorre oltre 50px dall'inizio della pagina.
+     * 
+     * Questa classe cambia l'aspetto dell'header nel CSS
+     * (es. aggiunge sfondo, riduce altezza, applica ombra).
+     * 
+     * window.addEventListener('scroll', fn): ascolta l'evento di scorrimento.
+     * window.scrollY: posizione verticale corrente dello scroll in pixel.
+     * classList.toggle(classe, condizione): aggiunge la classe se la
+     * condizione è vera, la rimuove se è falsa.
+     */
+    var header = document.querySelector('.site-header');
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+
+</body>
+
+</html>
